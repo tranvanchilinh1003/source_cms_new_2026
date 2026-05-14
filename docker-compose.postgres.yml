@@ -1,0 +1,22 @@
+# Local PostgreSQL for EmDash dev (optional)
+#
+# Usage from repo root `emdash/`:
+#   docker compose -f docker-compose.postgres.yml up -d
+# Then set DATABASE_URL=postgres://emdash:emdash@localhost:5432/emdash_dev
+#
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: emdash-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: emdash
+      POSTGRES_PASSWORD: emdash
+      POSTGRES_DB: emdash_dev
+    volumes:
+      - emdash_pgdata:/var/lib/postgresql/data
+
+volumes:
+  emdash_pgdata:

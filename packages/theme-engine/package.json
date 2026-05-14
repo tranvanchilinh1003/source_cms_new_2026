@@ -1,0 +1,16 @@
+{
+	"name": "@emdash-cms/theme-engine",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"description": "Resolves web/admin theme slugs from environment for EmDash apps.",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"typescript": "catalog:"
+	}
+}

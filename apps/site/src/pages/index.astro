@@ -1,0 +1,52 @@
+---
+import type { PortableTextBlock } from "emdash";
+import { getEmDashEntry } from "emdash";
+import { getWebTheme } from "../theme/getWebTheme";
+
+const { BaseLayout, MarketingBlocks } = getWebTheme();
+
+const { entry: page, cacheHint } = await getEmDashEntry("pages", "home");
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const pageTitle =
+	typeof page?.data.title === "string" ? page.data.title : undefined;
+const rawContent = page?.data.content;
+const pageContent = Array.isArray(rawContent)
+	? (rawContent as PortableTextBlock[])
+	: undefined;
+---
+
+<BaseLayout title={pageTitle !== "Home" ? pageTitle : undefined}>
+	{
+		pageContent ? (
+			<MarketingBlocks value={pageContent} />
+		) : (
+			<div class="empty-state">
+				<h1>Welcome</h1>
+				<p>Add content for the home page in the admin.</p>
+				<a href="/_emdash/admin" class="btn btn-primary">
+					Open Admin
+				</a>
+			</div>
+		)
+	}
+</BaseLayout>
+
+<style>
+	.empty-state {
+		text-align: center;
+		padding: var(--spacing-5xl) var(--spacing-lg);
+		max-width: var(--max-width);
+		margin: 0 auto;
+	}
+
+	.empty-state h1 {
+		margin-bottom: var(--spacing-md);
+	}
+
+	.empty-state p {
+		color: var(--color-muted);
+		margin-bottom: var(--spacing-xl);
+	}
+</style>

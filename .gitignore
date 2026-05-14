@@ -7,7 +7,7 @@ _deploy-test/
 # generated types
 .astro/
 
-/themes
+
 
 # dependencies
 node_modules

@@ -1,0 +1,7 @@
+{
+	"extends": "../../../apps/site/tsconfig.json",
+	"include": ["./**/*.astro", "./**/*.ts", "../../../apps/site/.astro/types.d.ts"],
+	"compilerOptions": {
+		"noEmit": true
+	}
+}

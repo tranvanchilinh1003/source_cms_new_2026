@@ -1,0 +1,11 @@
+/**
+ * CSS variables for admin shell (sidebar / topbar / surface).
+ * Import from `@emdash-cms/admin` build once a theme loader exists, or copy tokens into admin for now.
+ */
+:root {
+	--emdash-admin-sidebar-bg: #0f172a;
+	--emdash-admin-sidebar-fg: #e2e8f0;
+	--emdash-admin-topbar-bg: #ffffff;
+	--emdash-admin-topbar-border: #e2e8f0;
+	--emdash-admin-main-bg: #f8fafc;
+}

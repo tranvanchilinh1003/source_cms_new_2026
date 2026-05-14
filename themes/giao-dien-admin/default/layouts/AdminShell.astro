@@ -1,0 +1,29 @@
+---
+import "../styles/admin-tokens.css";
+import AdminMain from "../partials/AdminMain.astro";
+import AdminSidebar from "../partials/AdminSidebar.astro";
+import AdminTopbar from "../partials/AdminTopbar.astro";
+---
+
+<div class="emdash-admin-shell">
+	<AdminSidebar />
+	<div class="emdash-admin-shell-right">
+		<AdminTopbar />
+		<AdminMain>
+			<slot />
+		</AdminMain>
+	</div>
+</div>
+
+<style>
+	.emdash-admin-shell {
+		display: flex;
+		min-height: 100vh;
+	}
+	.emdash-admin-shell-right {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		min-width: 0;
+	}
+</style>

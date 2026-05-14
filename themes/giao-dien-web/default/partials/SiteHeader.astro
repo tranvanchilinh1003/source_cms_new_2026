@@ -1,0 +1,36 @@
+---
+import type { NavItem, PrimaryMenu, SiteLogo } from "./layout-types";
+
+interface Props {
+	siteTitle: string;
+	siteLogo: SiteLogo | null;
+	menu: PrimaryMenu | null | undefined;
+}
+
+const { siteTitle, siteLogo, menu } = Astro.props;
+---
+
+<header class="site-header">
+	<nav class="nav">
+		<a href="/" class="site-logo">
+			{
+				siteLogo ? (
+					<img src={siteLogo.url} alt={siteLogo.alt || siteTitle} class="site-logo-img" />
+				) : (
+					siteTitle
+				)
+			}
+		</a>
+		<div class="nav-links">
+			{menu?.items.map((item: NavItem) => (
+				<a href={item.url} target={item.target}>
+					{item.label}
+				</a>
+			))}
+		</div>
+		<div class="nav-actions">
+			<a href="/_emdash/admin" class="nav-admin">Admin</a>
+			<a href="/signup" class="nav-cta">Get Started</a>
+		</div>
+	</nav>
+</header>
